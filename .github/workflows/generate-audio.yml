@@ -16,9 +16,9 @@ jobs:
       - name: Download voice and generate recordings
         run: |
           mkdir -p audio/bp /tmp/piper-voice
-          python -m piper.download_voices --data-dir /tmp/piper-voice it_IT-paola-medium
+          python -m piper.download_voices --data-dir /tmp/piper-voice it_IT-riccardo-x_low
           for word in banca panca basta pasta; do
-            printf '%s\n' "$word" | python -m piper -m /tmp/piper-voice/it_IT-paola-medium.onnx -f "audio/bp/$word.wav"
+            printf '%s\n' "$word" | python -m piper -m /tmp/piper-voice/it_IT-riccardo-x_low.onnx -f "audio/bp/$word.wav"
             test -s "audio/bp/$word.wav"
           done
       - name: Save recordings
